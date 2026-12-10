@@ -674,41 +674,61 @@ body{background:var(--frame);color:var(--ink);font:16px/1.5 "Noto Sans TC","Micr
 </div></div></section>
 
 <style>
-.a12{grid-template-columns:350px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:40px;row-gap:14px}
-.dn h3{margin:0 0 14px;font-size:26px;font-weight:800;color:var(--tea)}
-.dn p{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:21px;line-height:1.35}
-.gt{position:relative;align-self:start}
-.gr{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;height:62px}
-.gr>b{font-size:20px}
-.gh{height:40px}
-.tl{position:relative;height:100%}
-.gh .tl span{position:absolute;top:0;height:100%;display:grid;place-items:center;border-left:1px solid var(--line);font-size:19px;font-weight:700;color:var(--gray)}
-.gb{position:absolute;top:16px;height:30px;border-radius:7px;transform-origin:left center}
-.ov{position:absolute;left:180px;right:0;top:40px;bottom:0;pointer-events:none}
-.ov i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(184,110,0,.16) 0 6px,rgba(184,110,0,.05) 6px 12px);border-left:1px dashed var(--amber);border-right:1px dashed var(--amber)}
-.ov em{position:absolute;bottom:-28px;transform:translateX(-50%);font-style:normal;font-size:16px;color:var(--amber);white-space:nowrap}
-.a12>.src{grid-column:1/3}
+.a12{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:12px}
+.dn{display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
+.dn h3{margin:0;font-size:21px;font-weight:800;color:var(--tea);white-space:nowrap}
+.dn p{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;line-height:1.3;white-space:nowrap}
+.g12{position:relative;display:grid;grid-template-columns:112px 312px minmax(0,1fr);grid-template-rows:30px repeat(14,25px);align-content:start}
+.g12h{display:contents}
+.g12h>.tl{grid-column:3;grid-row:1;position:relative;height:100%}
+.g12h .tl span{position:absolute;top:0;height:100%;display:grid;place-items:center;border-left:1px solid var(--line);font-size:17px;font-weight:700;color:var(--gray)}
+.g12p{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:1px;margin:2px 0;padding-left:10px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.g12p b{font-size:18px;color:var(--c);line-height:1.1}
+.g12p small{font-size:13px;color:var(--gray)}
+.g12t{grid-column:2;align-self:center;padding:0 10px 0 12px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g12l{grid-column:3;position:relative;z-index:1;height:25px}
+.g12 .gb{position:absolute;transform-origin:left center;top:5px;height:15px;border-radius:5px;box-shadow:0 2px 6px rgba(20,54,95,.18)}
+.g12l em{position:absolute;top:3px;padding:1px 3px;border-radius:3px;background:rgba(255,255,255,.85);font-style:normal;font-size:13px;line-height:1;color:var(--gray);white-space:nowrap}
+.g12o{grid-column:3;position:relative;pointer-events:none}
+.g12o b{position:absolute;top:-30px;bottom:0;border-left:1px solid var(--line)}
+.g12o i{position:absolute;top:0;bottom:0}
+.g12o i.hol{background:repeating-linear-gradient(45deg,rgba(110,120,135,.16) 0 6px,rgba(110,120,135,.05) 6px 12px);border-left:1px dashed #8a94a3;border-right:1px dashed #8a94a3}
+.g12o i.exam{background:repeating-linear-gradient(45deg,rgba(184,110,0,.16) 0 6px,rgba(184,110,0,.05) 6px 12px);border-left:1px dashed var(--amber);border-right:1px dashed var(--amber)}
+.g12o i.end{background:rgba(192,57,43,.12);border-left:2px solid #c0392b;border-right:2px solid #c0392b}
+.g12o em{position:absolute;bottom:-22px;transform:translateX(-50%);font-style:normal;font-size:14px;font-weight:700;white-space:nowrap;color:#6e7887}
+.g12o em.exam{color:var(--amber)}
+.g12o em.end{color:#c0392b}
+.a12>.src{margin-top:12px}
+.sl.on .g12l .gb{animation-delay:.3s}
 </style>
-<section class="sl" data-t="A12 目前進度與排程" data-n="目前已完成三個資料集的下載和實測盤點、類別對照和文獻原文核對，訓練和部署設備都已到位，前三章也完成了。寒假先做前置作業：去重、SAM 稽核和試跑估時；開學後 2 月底到 3 月做第一階段，4 月到 5 月中做第二階段，5 月中到 6 月中做第三階段，最後整理結果和撰寫，避開期中考和期末考週。這是草稿排程，會依試跑結果調整。"><div class="fit"><div class="cv c q">
-  <h2 class="h">A12｜目前進度與排程（草稿）</h2><a class="back" href="#p15">← 回目錄</a>
+<section class="sl" data-t="A12 目前進度與排程" data-n="目前已完成三個資料集的下載和實測盤點、類別對照和文獻原文核對，訓練和部署設備都已到位，前三章也完成了。寒假做前置作業：去重、共同三類對照與五折切分、SAM 遮罩產生與人工稽核，同時試跑估時、建好 Jetson 環境，春節後依試跑結果定稿配置表。開學後，2 月底到 3 月中做第一階段主實驗和對照組，3 月中開始算兩層指標。第二階段從 3 月下旬開始，先實作三種改善方法，清明連假後做留一資料集外訓練，期中考後做跨域評估。第三階段的 Jetson 部署和第二階段同步進行，因為訓練在桌機、量測在 Jetson，兩邊可以平行；期中考後做 INT8 量化，5 月上旬做水稻驗證。5 月中彙整結果，並留一週補跑緩衝，5 月 23 日前完成第四、五章和成果簡報，趕上 5 月 24 到 29 日的期末評量。各項訓練時間會依寒假試跑結果微調。"><div class="fit"><div class="cv c q">
+  <h2 class="h">A12｜目前進度與排程</h2><a class="back" href="#p15">← 回目錄</a>
   <div class="bd a12">
-    <div class="dn rv"><h3>已完成</h3>
-      <p><span class="dot" style="--c:var(--tea);width:44px;height:44px"><svg><use href="#i-check"/></svg></span>三個資料集下載與實測盤點</p>
-      <p><span class="dot" style="--c:var(--tea);width:44px;height:44px"><svg><use href="#i-check"/></svg></span>類別對照與文獻原文核對</p>
-      <p><span class="dot" style="--c:var(--tea);width:44px;height:44px"><svg><use href="#i-check"/></svg></span>RTX 5060 Ti、Jetson 到位</p>
-      <p><span class="dot" style="--c:var(--tea);width:44px;height:44px"><svg><use href="#i-check"/></svg></span>前三章完成</p>
-    </div>
-    <div class="gt rv">
-      <div class="gr gh"><span></span><div class="tl">
-        <span style="left:0;width:17.13%">1月</span><span style="left:17.13%;width:15.47%">2月</span><span style="left:32.6%;width:17.13%">3月</span><span style="left:49.72%;width:16.57%">4月</span><span style="left:66.3%;width:17.13%">5月</span><span style="left:83.43%;width:16.57%">6月</span></div></div>
-      <div class="gr"><b>前置作業（寒假）</b><div class="tl"><i class="gb" style="left:5.52%;width:23.2%;background:var(--gray)" title="1/11–2/21"></i></div></div>
-      <div class="gr"><b>第一階段</b><div class="tl"><i class="gb" style="left:28.73%;width:20.99%;background:var(--navy)" title="2/22–3/31"></i></div></div>
-      <div class="gr"><b>第二階段</b><div class="tl"><i class="gb" style="left:49.72%;width:24.86%;background:var(--tea)" title="4/1–5/15"></i></div></div>
-      <div class="gr"><b>第三階段</b><div class="tl"><i class="gb" style="left:74.59%;width:15.47%;background:var(--amber)" title="5/16–6/12"></i></div></div>
-      <div class="gr"><b>結果整理與撰寫</b><div class="tl"><i class="gb" style="left:90.06%;width:9.94%;background:var(--deep)" title="6/13–6/30"></i></div></div>
-      <div class="ov"><i style="left:59.67%;width:3.31%"></i><em style="left:61.3%">期中考</em><i style="left:94.48%;width:3.31%"></i><em style="left:96.1%">期末考</em></div>
-    </div>
-    <p class="src">前置作業：去重、SAM 稽核、試跑估時｜避開 4/19–4/24 期中考、6/21–6/26 期末考</p>
+    <div class="dn rv"><h3>已完成</h3><p><span class="dot" style="--c:var(--tea);width:30px;height:30px"><svg><use href="#i-check"/></svg></span>三個資料集下載與實測盤點</p><p><span class="dot" style="--c:var(--tea);width:30px;height:30px"><svg><use href="#i-check"/></svg></span>類別對照與文獻原文核對</p><p><span class="dot" style="--c:var(--tea);width:30px;height:30px"><svg><use href="#i-check"/></svg></span>RTX 5060 Ti、Jetson 到位</p><p><span class="dot" style="--c:var(--tea);width:30px;height:30px"><svg><use href="#i-check"/></svg></span>前三章完成</p></div>
+<div class="g12 rv">
+<div class="g12h"><span></span><span></span><div class="tl"><span style="left:0.0%;width:20.53%">1月</span><span style="left:20.53%;width:18.54%">2月</span><span style="left:39.07%;width:20.53%">3月</span><span style="left:59.6%;width:19.87%">4月</span><span style="left:79.47%;width:20.53%">5月</span></div></div>
+<div class="g12p" style="grid-row:2/span 4;--c:var(--gray)"><b>前置</b><small>寒假</small></div>
+<div class="g12t" style="grid-row:2">去重、共同三類對照、5 折切分</div><div class="tl g12l" style="grid-row:2"><i class="gb" style="left:6.62%;width:9.27%;background:var(--gray)" title="1/11–1/24"></i><em style="left:calc(15.89% + 6px)">1/11–1/24</em></div>
+<div class="g12t" style="grid-row:3">SAM 遮罩產生與人工稽核</div><div class="tl g12l" style="grid-row:3"><i class="gb" style="left:11.26%;width:9.27%;background:var(--gray)" title="1/18–1/31"></i><em style="left:calc(20.53% + 6px)">1/18–1/31</em></div>
+<div class="g12t" style="grid-row:4">試跑估時；Jetson 環境建置</div><div class="tl g12l" style="grid-row:4"><i class="gb" style="left:15.89%;width:6.62%;background:var(--gray)" title="1/25–2/3"></i><em style="left:calc(22.51% + 6px)">1/25–2/3</em></div>
+<div class="g12t" style="grid-row:5">依試跑結果定稿配置表</div><div class="tl g12l" style="grid-row:5"><i class="gb" style="left:27.15%;width:7.28%;background:var(--gray)" title="2/11–2/21"></i><em style="left:calc(34.43% + 6px)">2/11–2/21</em></div>
+<div class="g12p" style="grid-row:6/span 2;--c:var(--navy)"><b>第一階段</b><small>量背景依賴</small></div>
+<div class="g12t" style="grid-row:6">6 模型 × 3 資料集主實驗＋對照組</div><div class="tl g12l" style="grid-row:6"><i class="gb" style="left:34.44%;width:13.91%;background:var(--navy)" title="2/22–3/14"></i><em style="left:calc(48.349999999999994% + 6px)">2/22–3/14</em></div>
+<div class="g12t" style="grid-row:7">兩層指標計算與結果整理</div><div class="tl g12l" style="grid-row:7"><i class="gb" style="left:43.71%;width:9.27%;background:var(--navy)" title="3/8–3/21"></i><em style="left:calc(52.980000000000004% + 6px)">3/8–3/21</em></div>
+<div class="g12p" style="grid-row:8/span 3;--c:var(--tea)"><b>第二階段</b><small>改善方法</small></div>
+<div class="g12t" style="grid-row:8">三種改善方法實作</div><div class="tl g12l" style="grid-row:8"><i class="gb" style="left:52.98%;width:7.28%;background:var(--tea)" title="3/22–4/1"></i><em style="left:calc(60.26% + 6px)">3/22–4/1</em></div>
+<div class="g12t" style="grid-row:9">留一資料集外訓練（3 模型 × 5 種子）</div><div class="tl g12l" style="grid-row:9"><i class="gb" style="left:63.58%;width:7.95%;background:var(--tea)" title="4/7–4/18"></i><em style="left:calc(71.53% + 6px)">4/7–4/18</em></div>
+<div class="g12t" style="grid-row:10">跨域評估與同域代價分析</div><div class="tl g12l" style="grid-row:10"><i class="gb" style="left:75.5%;width:5.3%;background:var(--tea)" title="4/25–5/2"></i><em style="left:calc(80.8% + 6px)">4/25–5/2</em></div>
+<div class="g12p" style="grid-row:11/span 3;--c:var(--amber)"><b>第三階段</b><small>部署與換作物</small></div>
+<div class="g12t" style="grid-row:11">Jetson 引擎建置、轉換檢查、FP16 量測</div><div class="tl g12l" style="grid-row:11"><i class="gb" style="left:63.58%;width:7.95%;background:var(--amber)" title="4/7–4/18"></i><em style="left:calc(71.53% + 6px)">4/7–4/18</em></div>
+<div class="g12t" style="grid-row:12">INT8（PTQ／QAT）與背景依賴量測</div><div class="tl g12l" style="grid-row:12"><i class="gb" style="left:75.5%;width:9.93%;background:var(--amber)" title="4/25–5/9"></i><em style="right:calc(24.5% + 6px)">4/25–5/9</em></div>
+<div class="g12t" style="grid-row:13">水稻 6 配對跨作物驗證</div><div class="tl g12l" style="grid-row:13"><i class="gb" style="left:80.79%;width:6.62%;background:var(--amber)" title="5/3–5/12"></i><em style="right:calc(19.21% + 6px)">5/3–5/12</em></div>
+<div class="g12p" style="grid-row:14/span 2;--c:var(--deep)"><b>收尾</b><small>撰寫與定稿</small></div>
+<div class="g12t" style="grid-row:14">結果彙整、補跑緩衝</div><div class="tl g12l" style="grid-row:14"><i class="gb" style="left:85.43%;width:4.64%;background:var(--deep)" title="5/10–5/16"></i><em style="right:calc(14.57% + 6px)">5/10–5/16</em></div>
+<div class="g12t" style="grid-row:15">第四、五章與成果簡報定稿</div><div class="tl g12l" style="grid-row:15"><i class="gb" style="left:85.43%;width:9.27%;background:var(--deep)" title="5/10–5/23"></i><em style="right:calc(14.57% + 6px)">5/10–5/23</em></div>
+<div class="g12o" style="grid-row:2/16"><b style="left:20.53%"></b><b style="left:39.07%"></b><b style="left:59.6%"></b><b style="left:79.47%"></b><i class="hol" style="left:22.52%;width:4.64%"></i><em class="hol" style="left:24.84%">春節</em><i class="hol" style="left:60.26%;width:3.31%"></i><em class="hol" style="left:61.91%">清明連假</em><i class="exam" style="left:71.52%;width:3.97%"></i><em class="exam" style="left:73.5%">期中考</em><i class="end" style="left:94.7%;width:3.97%"></i><em class="end" style="right:0;transform:none">期末評量</em></div>
+</div>
+    <p class="src">訓練時間依寒假試跑校正｜第三階段 Jetson 量測與第二階段 GPU 訓練平行進行｜避開春節、清明連假、4/19–4/24 期中考；5/23 前全部完成</p>
   </div>
 </div></div></section>
 
