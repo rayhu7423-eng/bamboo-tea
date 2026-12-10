@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>創創社知識問答題庫</title>
+  <style>
+    /* =========================================
+       設計系統變數（永續綠 Emerald / Teal 主題）
+       ========================================= */
+    :root {
+      --bg-page: #f4f7f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #eff5f1;
+      --primary: #059669;        /* Emerald 600 */
+      --primary-hover: #047857;  /* Emerald 700 */
+      --primary-dark: #065f46;   /* Emerald 800 */
+      --primary-light: #ecfdf5;  /* Emerald 50 */
+      --primary-border: #a7f3d0; /* Emerald 200 */
+      --teal: #0d9488;           /* Teal 600 */
+      --text-main: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(5, 150, 105, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       頂部標題區
+       ========================================= */
+    .header {
+      background: linear-gradient(135deg, #065f46 0%, #059669 55%, #0d9488 100%);
+      color: #ffffff;
+      padding: 1.75rem 1rem 2.6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.1), transparent 40%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .header p {
+      font-size: clamp(0.9rem, 2.4vw, 1.04rem);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    /* =========================================
+       主容器
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: -1.55rem auto 2rem;
+      padding: 0 1rem;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =========================================
+       精簡控制列
+       ========================================= */
+    .control-bar {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(5, 150, 105, 0.14);
+      padding: 0.95rem 1.25rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* 通用按鈕樣式 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0.58rem 1.05rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      background: #e2ece7;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-light);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      min-height: 36px;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 自動顯示答案切換開關 */
+    .toggle-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform var(--transition);
+    }
+
+    .toggle-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-input:checked + .toggle-switch {
+      background: var(--primary);
+    }
+
+    .toggle-input:checked + .toggle-switch::after {
+      transform: translateX(20px);
+    }
+
+    /* =========================================
+       常駐點選式題號區（1～30 題網格）
+       ========================================= */
+    .selector-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      padding: 1.1rem 1.25rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .selector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .selector-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-dot.current {
+      background: var(--primary);
+    }
+
+    .legend-dot.visited {
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+    }
+
+    .legend-dot.unvisited {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* 桌機每列 10 顆共 3 列 */
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .num-btn {
+      position: relative;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .num-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    /* 已看過狀態 */
+    .num-btn.visited {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .num-btn.visited::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    /* 當前選中狀態 */
+    .num-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .num-btn.active::after {
+      background: #ffffff;
+    }
+
+    /* =========================================
+       主題目與答案展示卡片
+       ========================================= */
+    .quiz-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(5, 150, 105, 0.14);
+      padding: 1.6rem 1.75rem;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .cat-club {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .cat-esg {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .cat-law {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .cat-ipas {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* 題目文字 */
+    .question-text {
+      font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    /* 選擇題選項 */
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .option-item {
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #fafcfb;
+      color: var(--text-main);
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all var(--transition);
+    }
+
+    .option-item.is-correct {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: #064e3b;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
+    }
+
+    .correct-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* 答案區塊 */
+    .answer-area {
+      margin-top: 0.5rem;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius-md);
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .reveal-btn:hover {
+      background: #d1fae5;
+      transform: translateY(-1px);
+    }
+
+    .answer-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      color: #064e3b;
+      font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+      line-height: 1.6;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .answer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .answer-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-hover);
+      letter-spacing: 0.04em;
+    }
+
+    .hide-answer-btn {
+      background: rgba(5, 150, 105, 0.12);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--transition);
+    }
+
+    .hide-answer-btn:hover {
+      background: rgba(5, 150, 105, 0.22);
+    }
+
+    .answer-content {
+      font-weight: 700;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 鍵盤快捷鍵提示 */
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      box-shadow: 0 1px 0 #cbd5e1;
+      margin: 0 2px;
+    }
+
+    /* 頁尾 */
+    .footer {
+      text-align: center;
+      padding: 1.25rem 1rem 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       響應式設計（平板 6 顆、手機 5 顆）
+       ========================================= */
+    @media (max-width: 820px) {
+      .number-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .control-bar {
+        padding: 0.9rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toggle-wrapper {
+        justify-content: space-between;
+      }
+      .control-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .selector-panel {
+        padding: 1rem;
+      }
+      .number-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .num-btn {
+        height: 44px;
+        font-size: 0.95rem;
+      }
+      .quiz-card {
+        padding: 1.2rem 1.1rem;
+      }
+      .card-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .card-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .shortcut-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部標題區 -->
+  <header class="header">
+    <div class="header-inner">
+      <h1>創創社知識問答題庫</h1>
+      <p>創新創業暨永續發展社｜共 30 題</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 精簡控制列 -->
+    <section class="control-bar" aria-label="功能控制列">
+      <label class="toggle-wrapper" for="autoAnswerToggle">
+        <span>自動顯示答案</span>
+        <input type="checkbox" id="autoAnswerToggle" class="toggle-input" checked />
+        <span class="toggle-switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="control-actions">
+        <button type="button" id="randomBtn" class="btn btn-primary">🎲 隨機抽題</button>
+        <button type="button" id="resetVisitedBtn" class="btn btn-secondary">↺ 重置已看標記</button>
+      </div>
+    </section>
+
+    <!-- 常駐點選式題號區（1～30 題按鈕網格） -->
+    <section class="selector-panel" aria-label="題號選擇區">
+      <div class="selector-header">
+        <span class="selector-title" id="progressText">點選題號查看題目與答案（已看 1 / 30 題）</span>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><span class="legend-dot current"></span>當前題目</span>
+          <span class="legend-item"><span class="legend-dot visited"></span>已看過</span>
+          <span class="legend-item"><span class="legend-dot unvisited"></span>未點選</span>
+        </div>
+      </div>
+      <div class="number-grid" id="numberGrid"></div>
+    </section>
+
+    <!-- 主題目與答案展示卡片 -->
+    <article class="quiz-card" id="quizCard" aria-live="polite"></article>
+
+    <!-- 鍵盤快捷鍵提示 -->
+    <p class="shortcut-hint">
+      快捷鍵提示：按 <span class="kbd">←</span> <span class="kbd">→</span> 切換上一題／下一題，按 <span class="kbd">Space</span> 切換顯示／隱藏答案
+    </p>
+  </main>
+
+  <!-- 頁尾註記 -->
+  <footer class="footer">
+    iPAS 模擬題為依初級考試範圍自編，非官方歷屆原題
+  </footer>
+
+  <script>
+    /**
+     * 創創社知識問答完整 30 題題庫資料
+     */
+    const QUIZ_DATA = [
+      { id: 1, category: "社團知識", q: "創創社副社長的暱稱是什麼？", options: [], a: "創創社忙內aka塔羅神棍" },
+      { id: 2, category: "社團知識", q: "創創社總共有幾個幹部？", options: [], a: "7個，社長、副社、文書、媒體宣傳、財務、美宣、活動。" },
+      { id: 3, category: "社團知識", q: "創創社的社辦在活動中心幾樓？", options: [], a: "四樓" },
+      { id: 4, category: "社團知識", q: "與創創社相關的計畫是哪一個計畫？", options: [], a: "USR計畫" },
+      { id: 5, category: "社團知識", q: "創創社的社長與副社上次去的育民中學在哪一個國家？", options: [], a: "馬來西亞" },
+      { id: 6, category: "社團知識", q: "社團指導老師是誰？", options: [], a: "李固遠" },
+      { id: 7, category: "社團知識", q: "社團有幾個助理？", options: [], a: "3個" },
+      { id: 8, category: "社團知識", q: "社團曾經在哪一個休息站辦過活動？", options: [], a: "南投休息站" },
+      { id: 9, category: "社團知識", q: "計畫配合了哪三個休區？", options: [], a: "小半天、大雁、糯米橋" },
+      { id: 10, category: "社團知識", q: "社長跟哪一個幹部讀同個系？是哪個系？", options: [], a: "活動長，商經" },
+      { id: 11, category: "社團知識", q: "社團全名是什麼？", options: [], a: "創新創業暨永續發展社" },
+      { id: 12, category: "社團知識", q: "社團幾年創立？", options: [], a: "2024年" },
+      { id: 13, category: "永續知識", q: "聯合國「永續發展目標」有幾項？", options: [], a: "17項" },
+      { id: 14, category: "永續知識", q: "USR計畫中文是什麼？", options: [], a: "大學社會責任實踐計畫" },
+      { id: 15, category: "永續知識", q: "ESG三個英文字母分別代表什麼？", options: [], a: "E代表環境、S代表社會、G代表公司治理。" },
+      {
+        id: 16,
+        category: "永續與法規",
+        q: "依我國《氣候變遷因應法》之定義，「淨零排放」是指下列何者？",
+        options: [
+          "(A) 溫室氣體排放量完全降為零，不再產生任何碳排放",
+          "(B) 溫室氣體排放量與碳匯量達成平衡",
+          "(C) 企業購買之碳權總量超過其範疇一與範疇二排放量",
+          "(D) 單位產品的碳排放強度較基準年下降50%以上"
+        ],
+        correctOption: "B",
+        a: "B：溫室氣體排放量與碳匯量達成平衡"
+      },
+      {
+        id: 17,
+        category: "永續與法規",
+        q: "關於「溫室氣體盤查」與「產品碳足跡(ISO 14067)」的差異，下列敘述何者正確？",
+        options: [
+          "(A) 兩者皆以「組織」為邊界進行計算",
+          "(B) 溫室氣體盤查涵蓋產品從搖籃到墳墓的全生命週期",
+          "(C) 產品碳足跡主要評估單一產品在生命週期各階段的溫室氣體排放",
+          "(D) 產品碳足跡不需納入原物料開採與廢棄處理階段"
+        ],
+        correctOption: "C",
+        a: "C：產品碳足跡主要評估單一產品在生命週期各階段的溫室氣體排放"
+      },
+      {
+        id: 18,
+        category: "永續與法規",
+        q: "歐盟碳邊境調整機制(CBAM)在過渡期間及正式實施後，主要針對進口產品的哪一部分排放量進行申報與計價？",
+        options: [
+          "(A) 產品製程中的直接排放(及部分間接排放)，並可扣除原產國已支付的碳價",
+          "(B) 僅計算產品海運過程中的船舶燃油排放",
+          "(C) 涵蓋進口商所有員工差旅與辦公室用電",
+          "(D) 只要企業取得 ISO 14001 認證即可完全豁免申報"
+        ],
+        correctOption: "A",
+        a: "A：產品製程中的直接排放(及部分間接排放)，並可扣除原產國已支付的碳價"
+      },
+      { id: 19, category: "社團知識", q: "社團名稱全名有幾個字？", options: [], a: "10個" },
+      {
+        id: 20,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "下列何者屬於溫室氣體？",
+        options: [
+          "(A) 氧氣 (O₂)",
+          "(B) 氮氣 (N₂)",
+          "(C) 甲烷 (CH₄)",
+          "(D) 氬氣 (Ar)"
+        ],
+        correctOption: "C",
+        a: "C：甲烷 (CH₄)"
+      },
+      {
+        id: 21,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "《巴黎協定》的全球升溫控制目標為何？",
+        options: [
+          "(A) 遠低於2°C，並努力限制在1.5°C",
+          "(B) 限制在3°C以內",
+          "(C) 限制在5°C以內",
+          "(D) 沒有設定溫度目標"
+        ],
+        correctOption: "A",
+        a: "A：遠低於2°C，並努力限制在1.5°C"
+      },
+      {
+        id: 22,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "企業自有鍋爐燃燒天然氣所產生的排放，依GHG Protocol 屬於哪個範疇？",
+        options: [
+          "(A) 範疇二",
+          "(B) 範疇三",
+          "(C) 不屬於任何範疇",
+          "(D) 範疇一"
+        ],
+        correctOption: "D",
+        a: "D：範疇一"
+      },
+      {
+        id: 23,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "企業向電力公司購買電力所造成的發電排放，依GHG Protocol 屬於哪個範疇？",
+        options: [
+          "(A) 範疇一",
+          "(B) 範疇二",
+          "(C) 範疇三",
+          "(D) 不需盤查"
+        ],
+        correctOption: "B",
+        a: "B：範疇二"
+      },
+      {
+        id: 24,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "ISO 14064-1 主要規範下列何者？",
+        options: [
+          "(A) 產品品質管理",
+          "(B) 職業安全衛生管理",
+          "(C) 組織層級溫室氣體量化與報告",
+          "(D) 食品安全管理"
+        ],
+        correctOption: "C",
+        a: "C：組織層級溫室氣體量化與報告"
+      },
+      {
+        id: 25,
+        category: "iPAS 淨零碳規劃管理師",
+        q: "下列何者是循環經濟的做法？",
+        options: [
+          "(A) 延長產品壽命並促進維修與再利用",
+          "(B) 提高一次性用品使用量",
+          "(C) 將可回收物全部焚化",
+          "(D) 增加原生資源消耗"
+        ],
+        correctOption: "A",
+        a: "A：延長產品壽命並促進維修與再利用"
+      },
+      {
+        id: 26,
+        category: "iPAS 淨零模擬題",
+        q: "某公司用電量為10,000度，假設電力排放係數為0.5 kgCO₂e/度，其用電排放量為多少公噸 CO₂e？",
+        options: [
+          "(A) 0.5公噸",
+          "(B) 50公噸",
+          "(C) 500公噸",
+          "(D) 5公噸"
+        ],
+        correctOption: "D",
+        a: "D：5公噸"
+      },
+      {
+        id: 27,
+        category: "iPAS 淨零模擬題",
+        q: "若甲烷的全球暖化潛勢(GWP)假設為28，排放2公噸甲烷相當於多少公噸 CO₂e？",
+        options: [
+          "(A) 28公噸",
+          "(B) 56公噸",
+          "(C) 14公噸",
+          "(D) 2公噸"
+        ],
+        correctOption: "B",
+        a: "B：56公噸"
+      },
+      {
+        id: 28,
+        category: "iPAS 淨零模擬題",
+        q: "企業委託第三方物流公司運送購入的原物料，且車輛非企業所有或控制，依GHG Protocol 通常屬於哪一範疇？",
+        options: [
+          "(A) 範疇三",
+          "(B) 範疇一",
+          "(C) 範疇二",
+          "(D) 不需納入任何範疇"
+        ],
+        correctOption: "A",
+        a: "A：範疇三"
+      },
+      {
+        id: 29,
+        category: "iPAS 淨零模擬題",
+        q: "溫室氣體盤查中的「排放係數」主要用途為何？",
+        options: [
+          "(A) 計算企業營業收入",
+          "(B) 判定員工人數",
+          "(C) 將活動數據換算為溫室氣體排放量",
+          "(D) 直接代表碳權市場價格"
+        ],
+        correctOption: "C",
+        a: "C：將活動數據換算為溫室氣體排放量"
+      },
+      {
+        id: 30,
+        category: "iPAS 淨零模擬題",
+        q: "企業建立減碳基準年後，若發生重大併購並使組織邊界顯著改變，較適當的做法為何？",
+        options: [
+          "(A) 永久沿用原數據，不做調整",
+          "(B) 只修改當年度排放量",
+          "(C) 直接將併購企業排放量視為零",
+          "(D) 依基準年重算政策重新計算，以維持可比較性"
+        ],
+        correctOption: "D",
+        a: "D：依基準年重算政策重新計算，以維持可比較性"
+      }
+    ];
+
+    /**
+     * 應用程式狀態
+     */
+    const state = {
+      currentId: 1,
+      autoShowAnswer: true,
+      isAnswerShown: true,
+      visitedIds: new Set([1])
+    };
+
+    // DOM 元素參照
+    const autoAnswerToggle = document.getElementById("autoAnswerToggle");
+    const randomBtn = document.getElementById("randomBtn");
+    const resetVisitedBtn = document.getElementById("resetVisitedBtn");
+    const progressText = document.getElementById("progressText");
+    const numberGrid = document.getElementById("numberGrid");
+    const quizCard = document.getElementById("quizCard");
+
+    /**
+     * 依分類回傳徽章樣式
+     */
+    function getCategoryClass(category) {
+      switch (category) {
+        case "社團知識": return "cat-club";
+        case "永續知識": return "cat-esg";
+        case "永續與法規": return "cat-law";
+        case "iPAS 淨零碳規劃管理師":
+        case "iPAS 淨零模擬題":
+          return "cat-ipas";
+        default:
+          return "cat-club";
+      }
+    }
+
+    /**
+     * 渲染 1～30 題按鈕網格
+     */
+    function renderNumberGrid() {
+      progressText.textContent = `點選題號查看題目與答案（已看 ${state.visitedIds.size} / ${QUIZ_DATA.length} 題）`;
+
+      numberGrid.innerHTML = QUIZ_DATA.map((item) => {
+        const isActive = item.id === state.currentId;
+        const isVisited = state.visitedIds.has(item.id);
+        const classes = ["num-btn"];
+        if (isVisited) classes.push("visited");
+        if (isActive) classes.push("active");
+
+        return `
+          <button
+            type="button"
+            class="${classes.join(" ")}"
+            data-id="${item.id}"
+            aria-label="第 ${item.id} 題${isVisited ? "（已看過）" : ""}"
+            aria-pressed="${isActive}"
+          >${item.id}</button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * 渲染當前題目與答案卡片
+     */
+    function renderQuizCard() {
+      const item = QUIZ_DATA.find((q) => q.id === state.currentId) || QUIZ_DATA[0];
+      const catClass = getCategoryClass(item.category);
+      const showAnswer = state.isAnswerShown;
+
+      // 選擇題選項 HTML
+      let optionsHtml = "";
+      if (item.options && item.options.length > 0) {
+        const listItems = item.options.map((opt) => {
+          const match = opt.match(/^\(([A-D])\)/);
+          const letter = match ? match[1] : "";
+          const isCorrect = showAnswer && item.correctOption && letter === item.correctOption;
+
+          return `
+            <li class="option-item ${isCorrect ? "is-correct" : ""}">
+              <span>${opt}</span>
+              ${isCorrect ? '<span class="correct-badge">✓ 正確答案</span>' : ""}
+            </li>
+          `;
+        }).join("");
+        optionsHtml = `<ul class="options-list">${listItems}</ul>`;
+      }
+
+      // 答案區塊 HTML
+      const answerHtml = showAnswer
+        ? `
+          <div class="answer-box">
+            <div class="answer-header">
+              <span class="answer-label">A${item.id}. 參考答案</span>
+              ${!state.autoShowAnswer ? '<button type="button" class="hide-answer-btn" id="toggleAnswerBtn">隱藏答案</button>' : ""}
+            </div>
+            <div class="answer-content">${item.a}</div>
+          </div>
+        `
+        : `
+          <button type="button" class="reveal-btn" id="toggleAnswerBtn">
+            👁️ 點擊顯示答案
+          </button>
+        `;
+
+      quizCard.innerHTML = `
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="q-badge">Q${item.id}</span>
+            <span class="cat-badge ${catClass}">${item.category}</span>
+          </div>
+          <div class="card-nav">
+            <button type="button" class="btn btn-nav" id="prevBtn" ${item.id <= 1 ? "disabled" : ""}>◀ 上一題</button>
+            <button type="button" class="btn btn-nav" id="nextBtn" ${item.id >= QUIZ_DATA.length ? "disabled" : ""}>下一題 ▶</button>
+          </div>
+        </div>
+
+        <h2 class="question-text">${item.q}</h2>
+        ${optionsHtml}
+        <div class="answer-area">${answerHtml}</div>
+      `;
+    }
+
+    /**
+     * 整合渲染
+     */
+    function render() {
+      renderNumberGrid();
+      renderQuizCard();
+    }
+
+    /**
+     * 切換至指定題號
+     */
+    function selectQuestion(id) {
+      if (id < 1 || id > QUIZ_DATA.length) return;
+      state.currentId = id;
+      state.visitedIds.add(id);
+      state.isAnswerShown = state.autoShowAnswer;
+      render();
+    }
+
+    /**
+     * 切換顯示／隱藏答案
+     */
+    function toggleAnswer() {
+      state.isAnswerShown = !state.isAnswerShown;
+      renderQuizCard();
+    }
+
+    // =========================================
+    // 事件監聽
+    // =========================================
+
+    // 點選題號網格
+    numberGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".num-btn");
+      if (!btn) return;
+      const id = parseInt(btn.dataset.id, 10);
+      selectQuestion(id);
+    });
+
+    // 卡片內按鈕（上一題、下一題、顯示／隱藏答案）
+    quizCard.addEventListener("click", (e) => {
+      if (e.target.closest("#prevBtn")) {
+        selectQuestion(state.currentId - 1);
+        return;
+      }
+      if (e.target.closest("#nextBtn")) {
+        selectQuestion(state.currentId + 1);
+        return;
+      }
+      if (e.target.closest("#toggleAnswerBtn")) {
+        toggleAnswer();
+      }
+    });
+
+    // 自動顯示答案開關
+    autoAnswerToggle.addEventListener("change", (e) => {
+      state.autoShowAnswer = e.target.checked;
+      state.isAnswerShown = state.autoShowAnswer;
+      renderQuizCard();
+    });
+
+    // 🎲 隨機抽題（優先從未看過的題目中抽取，若全看過則從全部中隨機抽取）
+    randomBtn.addEventListener("click", () => {
+      const unvisited = QUIZ_DATA
+        .map((q) => q.id)
+        .filter((id) => !state.visitedIds.has(id));
+
+      const pool = unvisited.length > 0
+        ? unvisited
+        : QUIZ_DATA.map((q) => q.id).filter((id) => id !== state.currentId);
+
+      if (pool.length === 0) return;
+      const nextId = pool[Math.floor(Math.random() * pool.length)];
+      selectQuestion(nextId);
+    });
+
+    // ↺ 重置已看標記
+    resetVisitedBtn.addEventListener("click", () => {
+      state.visitedIds = new Set([state.currentId]);
+      renderNumberGrid();
+    });
+
+    // 鍵盤快捷鍵：左右方向鍵切題、空白鍵切換答案
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        if (state.currentId > 1) {
+          e.preventDefault();
+          selectQuestion(state.currentId - 1);
+        }
+      } else if (e.key === "ArrowRight") {
+        if (state.currentId < QUIZ_DATA.length) {
+          e.preventDefault();
+          selectQuestion(state.currentId + 1);
+        }
+      } else if (e.code === "Space") {
+        // 避免在按鈕上重複觸發 click
+        if (document.activeElement && document.activeElement.tagName === "BUTTON") {
+          document.activeElement.blur();
+        }
+        e.preventDefault();
+        toggleAnswer();
+      }
+    });
+
+    // 初始化
+    render();
+  </script>
+</body>
+</html>
